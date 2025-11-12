@@ -1,14 +1,6 @@
-<p style="color: green"><%= notice %></p>
-
-<h1>Categories</h1>
-
-<div id="categories">
+<section class="m-10 p-5">
+  <h1 class="main-title">Users</h1>
   <% @categories.each do |category| %>
     <%= render category %>
-    <p>
-      <%= link_to "Show this category", category %>
-    </p>
   <% end %>
-</div>
-
-<%= link_to "New category", new_category_path %>
+</section>

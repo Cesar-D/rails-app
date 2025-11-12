@@ -1,12 +1,15 @@
-<div id="<%= dom_id comment %>">
-  <p>
-    <strong>Text:</strong>
-    <%= comment.text %> <br>
-    <%= comment.user.email %>
-  </p>
+<div id="<%= dom_id comment %>" class="border-2 border-gray-300 flex p-4 my-2 justify-between items-center rounded-lg">
+  <div class="flex flex-col">
+    <span class="font-semibold text-sm"> 
+      <%= comment.text %>
+    </span> 
+    <span class="font-semibold text-xs"> 
+      <%= comment.user.email %>
+    </span>
+  </div>
 
   <div>
-    <%= button_to 'Delete Comment', comment_path(comment), method: :delete, form: { data: { turbo_confirm: 'Are you sure?' } } %>
+    <%= button_to 'Delete Comment', comment_path(comment), class: "btn-primary bg-red-800", method: :delete, form: { data: { turbo_confirm: 'Are you sure?' } } %>
   </div>
 
 </div>

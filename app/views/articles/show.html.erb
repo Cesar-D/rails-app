@@ -20,15 +20,16 @@
         <%= link_to "Edit", article_edit_path(@article), class: "btn-primary bg-blue-800" %>
         <%= button_to "Delete article", article_delete_path(@article), method: :delete, form: { data: { turbo_confirm: 'Are you sure?' } }, class: "btn-primary bg-red-800" %>
     </div>
-
-    <div>
-        <h4 class="font-bold text-lg mt-10">Comments:</h4>
-        <% @article.comments.each do |comment| %>
-            <%= render 'comments/comment', comment: comment %>
-        <% end %>
+        <div class="w-full">
+        <div class="my-5">
+            <h4 class="font-bold text-lg mt-10">Comments:</h4>
+            <% @article.comments.each do |comment| %>
+                <%= render 'comments/comment', comment: comment %>
+            <% end %>
+        </div>
     </div>
 
-    <div>
+    <div class="w-full">
         <h5 class="font-semibold text-lg mt-10">Add comments:</h5>
         <%= render 'comments/form', { article: @article, comment: @comment } %>
     </div>

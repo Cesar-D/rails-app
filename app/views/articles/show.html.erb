@@ -16,20 +16,23 @@
         <%= @article.body %>
     </div>
     
-    <$ unless current_user.profile.member? %>
-        <div class="flex gap-5 my-2 items-center justify-center">
-            <%= link_to "Edit", article_edit_path(@article), class: "btn-primary bg-blue-800" %>
-            <%= button_to "Delete article", article_delete_path(@article), method: :delete, form: { data: { turbo_confirm: 'Are you sure?' } }, class: "btn-primary bg-red-800" %>
-        </div>
-            <div class="w-full">
-            <div class="my-5">
-                <h4 class="font-bold text-lg mt-10">Comments:</h4>
-                <% @article.comments.each do |comment| %>
-                    <%= render 'comments/comment', comment: comment %>
-                <% end %>
+    <% unless current_user.profile.member? %>
+        <% if current_user == @article.user %>
+            <div class="flex gap-5 my-2 items-center justify-center">
+                <%= link_to "Edit", article_edit_path(@article), class: "btn-primary bg-blue-800" %>
+                <%= button_to "Delete article", article_delete_path(@article), method: :delete, form: { data: { turbo_confirm: 'Are you sure?' } }, class: "btn-primary bg-red-800" %>
             </div>
-        </div>
+        <% end %>
     <% end %>
+    
+    <div class="w-full">
+        <div class="my-5">
+            <h4 class="font-bold text-lg mt-10">Comments:</h4>
+            <% @article.comments.each do |comment| %>
+                <%= render 'comments/comment', comment: comment %>
+            <% end %>
+        </div>
+    </div>
 
     <div class="w-full">
         <h5 class="font-semibold text-lg mt-10">Add comments:</h5>

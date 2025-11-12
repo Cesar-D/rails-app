@@ -1,6 +1,7 @@
 class ArticlesController < ApplicationController
     before_action :user_is_member?, only: [:new, :create, :edit, :update, :destroy]
     before_action :set_article, only: [:show, :edit, :update, :destroy]
+    before_action :same_user?, only: [:edit, :update, :destroy]
     before_action :categories_ids, only: [:create, :update]
 
     def index
@@ -57,5 +58,9 @@ class ArticlesController < ApplicationController
 
     def categories_ids
         params[:categories][:ids].reject { |id| id.empty? }
+    end
+
+    def same_user?
+        redirect_to articles_path if @article.user != current_user
     end
 end

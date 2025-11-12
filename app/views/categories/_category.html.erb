@@ -2,8 +2,10 @@
   <span class="font-bold text-lg">
     <%= category.name %>
   </span>
-  <div class="my-3 flex gap-3">
-    <%= link_to 'Edit category', edit_category_path(category), class: "btn-primary bg-yellow-500" %>
-    <%= button_to "Delete category", categories_path(category), method: :delete, form: { data: { turbo_confirm: 'Are you sure?' } }, class: "btn-primary bg-red-800" %>
-  </div>
+  <$ unless current_user.profile.member? %>
+    <div class="my-3 flex gap-3">
+      <%= link_to 'Edit category', edit_category_path(category), class: "btn-primary bg-yellow-500" %>
+      <%= button_to "Delete category", categories_path(category), method: :delete, form: { data: { turbo_confirm: 'Are you sure?' } }, class: "btn-primary bg-red-800" %>
+    </div>
+  <% end %>
 </div>

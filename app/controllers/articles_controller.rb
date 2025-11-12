@@ -1,4 +1,5 @@
 class ArticlesController < ApplicationController
+    before_action :user_is_member?, only: [:new, :create, :edit, :update, :destroy]
     before_action :set_article, only: [:show, :edit, :update, :destroy]
     before_action :categories_ids, only: [:create, :update]
 

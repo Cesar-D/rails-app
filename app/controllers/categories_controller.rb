@@ -1,4 +1,5 @@
 class CategoriesController < ApplicationController
+  before_action :user_is_member?, only: [:new, :create, :edit, :update, :destroy]
   before_action :set_category, only: %i[ show edit update destroy ]
 
   def index

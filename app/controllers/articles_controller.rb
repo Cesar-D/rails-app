@@ -61,6 +61,6 @@ class ArticlesController < ApplicationController
     end
 
     def same_user?
-        redirect_to articles_path if @article.user != current_user
+        redirect_to articles_path if @article.user != current_user && !current_user.profile.superadmin?
     end
 end

@@ -37,7 +37,12 @@
   <% if current_user == profile.user %>
     <div>
       <%= link_to "Edit this profile", edit_profile_path(profile), class: "btn-primary bg-green-800" %>
+      <%= link_to "Edit this account", user_edit_path(profile.user), class: "btn-primary bg-blue-800" %>
     </div>
   <% end %>
-
+  <% if current_user == profile.user || current_user.profile.superadmin? %>
+    <div>
+      <%= button_to "Cancel account", user_delete_path(profile.user), method: :delete, form: { data: { turbo_confirm: "Are you sure?" } }, class: "btn-primary bg-red-800" %>
+    </div>
+  <% end %>
 </div>

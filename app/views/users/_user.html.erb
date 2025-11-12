@@ -1,5 +1,13 @@
-<div> 
-    <%= profile.name %><br>
-    <%= profile.user.email %><br>
-    <%= link_to 'See user', profile_path(profile) %>
-</div>
+<div class="my-10 p-10 rounded-lg border-2 border-green-200 shadow-lg bg-white flex flex-col"> 
+    <span class="font-bold text-lg">
+        <%= profile.name %>
+    </span>
+    <span class="font-bold text-xs">
+        <%= profile.user.email %>
+    </span>
+    <span class="font-semibold">
+        <%= profile.country %>
+    </span>
+    <div class="my-3">
+        <%= link_to 'See user', profile_path(profile), class: "btn-primary bg-green-900" %>
+    </div>

@@ -1,5 +1,6 @@
 class CommentsController < ApplicationController
   before_action :set_comment, only: %i[ edit update destroy ]
+  before_action :same_user?, only: [:destroy]
 
   def edit
   end
@@ -41,5 +42,9 @@ class CommentsController < ApplicationController
 
     def comment_params
       params.require(:comment).permit(:text, :article_id)
+    end
+
+    def same_user?
+      redirect_to articles_path if @comment.user != current_user
     end
 end

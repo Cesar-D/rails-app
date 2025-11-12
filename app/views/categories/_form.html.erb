@@ -1,22 +1,27 @@
-<%= form_with(model: category) do |form| %>
-  <% if category.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(category.errors.count, "error") %> prohibited this category from being saved:</h2>
+<section class="flex flex-col items-center justify-center m-20 px-10 border-2 border-gray-300 rounded-lg shadow-lg">
+  <h1 class="main-title"><%= title %></h1>
+  <div class="w-full mb-10">
+    <%= form_with(model: category, class: "flex flex-col w-full") do |form| %>
+      <% if category.errors.any? %>
+        <div style="color: red">
+          <h2><%= pluralize(category.errors.count, "error") %> prohibited this category from being saved:</h2>
 
-      <ul>
-        <% category.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+          <ul>
+            <% category.errors.each do |error| %>
+              <li><%= error.full_message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
 
-  <div>
-    <%= form.label :name, style: "display: block" %>
-    <%= form.text_field :name %>
+      <div>
+        <%= form.label :name, class: "label-form" %>
+        <%= form.text_field :name, class: "field-form" %>
+      </div>
+
+      <div class="my-2 flex items-center justify-center">
+        <%= form.submit class: "btn-primary bg-green-800" %>
+      </div>
+    <% end %>
   </div>
-
-  <div>
-    <%= form.submit %>
-  </div>
-<% end %>
+</section>
